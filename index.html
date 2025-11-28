@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - ANWAR</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="login-container fade-in">
+    <h2>Login</h2>
+    <form onsubmit="validateForm(event)">
+      <div class="input-group">
+        <label>Username</label>
+        <input type="text" id="username" required>
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="password" required>
+      </div>
+      <button type="submit">Masuk</button>
+    </form>
+  </div>
+
+  <script>
+  function validateForm(event) {
+    event.preventDefault();
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+    if (user === "anwar" && pass === "anwar") {
+      window.location.href = "home.html";
+    } else {
+      alert("Username atau password salah! anjay salah ");
+    }
+  }
+  </script>
+
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const toggle = document.getElementById("darkModeToggle");
+  const body = document.body;
+  if (localStorage.getItem("darkMode") === "enabled") {
+    body.classList.add("dark-mode");
+    if (toggle) toggle.checked = true;
+  }
+  if (toggle) {
+    toggle.addEventListener("change", function () {
+      if (toggle.checked) {
+        body.classList.add("dark-mode");
+        localStorage.setItem("darkMode", "enabled");
+      } else {
+        body.classList.remove("dark-mode");
+        localStorage.setItem("darkMode", "disabled");
+      }
+    });
+  }
+});
+</script>
+
+</body>
+</html>

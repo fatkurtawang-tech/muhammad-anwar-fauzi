@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Profil Saya</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="navbar">
+  <h1>RINGKASAN PROFIL DIRI</h1>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="dashboard.html">About</a>
+    <a href="kontak.html">Kontak</a>
+    <a href="index.html">Logout</a>
+  </nav>
+  <div class="toggle-container">
+    <label class="switch">
+      <input type="checkbox" id="darkModeToggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+</header>
+
+<aside class="sidebar slide-up">
+  <ul>
+    <li><a href="home.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="kontak.html">Kontak</a></li>
+    <li><a href="index.html">Logout</a></li>
+  </ul>
+</aside>
+
+<main class="content">
+  <div class="stat-box slide-up">
+    <h2>Identitas</h2>
+    <p><b>Nama:</b> Muhammad Anwar Fauzi</p>
+  </div>
+
+  <div class="stat-box slide-up">
+    <h2>Penjelasan Singkat</h2>
+    <p>
+      Saya siswa SMK Ma'arif Ngoro jurusan TJKT.  
+      Aktif di multimedia (foto, video, editing) dan web development.
+    </p>
+  </div>
+
+  <div class="stat-box slide-up">
+    <h2>Penjelasan Lengkap</h2>
+    <p>
+      saya juga mengikuti ekskul Multimedia yang berfokus di foto, video, dan editing.
+Di sekolah saya mengikuti organisasi siswa (osis) yang disebut osikamaro.
+saya juga biasa ngerjain proyek sebagai web developer,
+ mulai dari membuat sampai ngembangkan website.
+ saya suka belajar hal-hal baru di dunia IT dan multimedia,
+  selain itu saya juga suka dengan dunia sound system, 
+  dan terus berusaha ngejalanin semuanya sebaik mungkin.
+    </p>
+  </div>
+</main>
+
+<footer>
+  © 2025 Muhammad Anwar Fauzi — All Rights Reserved
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const toggle = document.getElementById("darkModeToggle");
+  const body = document.body;
+  if (localStorage.getItem("darkMode") === "enabled") {
+    body.classList.add("dark-mode");
+    if (toggle) toggle.checked = true;
+  }
+  if (toggle) {
+    toggle.addEventListener("change", function () {
+      if (toggle.checked) {
+        body.classList.add("dark-mode");
+        localStorage.setItem("darkMode", "enabled");
+      } else {
+        body.classList.remove("dark-mode");
+        localStorage.setItem("darkMode", "disabled");
+      }
+    });
+  }
+});
+</script>
+
+</body>
+</html>
